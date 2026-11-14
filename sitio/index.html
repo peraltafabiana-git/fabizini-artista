@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fabiana Peralta Ramanzini · Artista</title>
+<meta name="description" content="Fabiana Peralta Ramanzini, artista multidisciplinar. Collage, bordado, escultura textil y arte digital.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Karla:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fondo: #ffffff;
+    --tinta: #1a1a1a;
+    --gris: #6b6b6b;
+    --linea: #e6e6e6;
+    --suave: #f6f6f4;
+    --ancho: 1200px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--fondo); color: var(--tinta); font: 400 17px/1.7 "Karla", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  .contenedor { max-width: var(--ancho); margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { font-family: "Fraunces", Georgia, serif; font-weight: 300; line-height: 1.15; }
+  em { font-style: italic; }
+  .etiqueta { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--gris); }
+  .boton { display: inline-block; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; border-bottom: 1px solid var(--tinta); padding-bottom: 4px; transition: opacity .2s; }
+  .boton:hover { opacity: .55; }
+  .boton-lleno { display: inline-block; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; background: var(--tinta); color: #fff; padding: 14px 26px; transition: opacity .2s; }
+  .boton-lleno:hover { opacity: .8; }
+
+  /* Cabecera */
+  header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.96); backdrop-filter: blur(6px); border-bottom: 1px solid var(--linea); }
+  header .contenedor { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+  .marca { font-family: "Fraunces", serif; font-size: 20px; font-weight: 400; letter-spacing: .02em; }
+  nav ul { display: flex; gap: 32px; list-style: none; align-items: center; }
+  nav a { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+  nav a:hover { color: var(--gris); }
+  .idioma { display: flex; gap: 6px; font-size: 13px; letter-spacing: .1em; }
+  .idioma button { background: none; border: 0; font: inherit; color: var(--gris); cursor: pointer; padding: 2px; }
+  .idioma button[aria-pressed="true"] { color: var(--tinta); text-decoration: underline; text-underline-offset: 4px; }
+  .menu-movil { display: none; background: none; border: 0; font: inherit; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; }
+
+  /* Portada */
+  .portada { padding: 72px 0 96px; }
+  .portada .contenedor { display: grid; grid-template-columns: 5fr 6fr; gap: 64px; align-items: center; }
+  .portada h1 { font-size: clamp(40px, 5.4vw, 72px); margin: 18px 0 24px; }
+  .portada p { color: var(--gris); max-width: 420px; margin-bottom: 36px; }
+  .portada figure img { width: 100%; max-height: 78vh; object-fit: contain; }
+
+  section { padding: 96px 0; border-top: 1px solid var(--linea); }
+  .cabeza-seccion { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 48px; flex-wrap: wrap; }
+  .cabeza-seccion h2 { font-size: clamp(32px, 3.6vw, 48px); margin-top: 10px; }
+  .cabeza-seccion p { color: var(--gris); max-width: 520px; }
+
+  /* Obras seleccionadas */
+  .seleccion { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+
+  /* Series */
+  .serie + .serie { margin-top: 96px; }
+  .serie-intro { display: grid; grid-template-columns: 1fr 2fr; gap: 48px; margin-bottom: 40px; }
+  .serie-intro h3 { font-size: 34px; }
+  .serie-intro p { color: var(--gris); }
+  .serie-texto p + p { margin-top: 1.2em; }
+  .grilla { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px 28px; }
+  .obra { cursor: zoom-in; background: none; border: 0; text-align: left; font: inherit; color: inherit; padding: 0; }
+  .obra .marco { background: var(--suave); aspect-ratio: 4 / 5; display: flex; align-items: center; justify-content: center; padding: 18px; overflow: hidden; }
+  .obra img { max-height: 100%; width: auto; object-fit: contain; transition: transform .5s ease; }
+  .obra:hover img { transform: scale(1.03); }
+  .obra .pie { margin-top: 14px; font-size: 14px; }
+  .obra .pie span { display: block; color: var(--gris); font-size: 13px; }
+
+  /* Sala de obras únicas */
+  .aviso-sala { border-left: 2px solid var(--tinta); padding: 4px 0 4px 18px; margin: -16px 0 40px; font-family: "Fraunces", serif; font-weight: 300; font-size: 20px; max-width: 640px; }
+
+  /* Sobre mí */
+  .sobre .contenedor { display: grid; grid-template-columns: 5fr 6fr; gap: 72px; align-items: start; }
+  .sobre img { width: 100%; filter: grayscale(1); }
+  .sobre h2 { font-size: clamp(32px, 3.6vw, 48px); margin: 10px 0 28px; }
+  .sobre p + p { margin-top: 18px; }
+  .statement { background: var(--suave); padding: 36px 40px; margin: 40px 0; }
+  .statement p { font-family: "Fraunces", serif; font-weight: 300; font-size: 20px; line-height: 1.6; }
+  .sobre .contenedor { row-gap: 72px; }
+  .foto-muestras img { filter: none; }
+  .foto-retrato { max-width: 340px; margin-top: 8px; }
+  @media (max-width: 900px) { .foto-retrato { max-width: 260px; } }
+  .titulo-muestras { font-size: clamp(26px, 2.6vw, 34px); margin: 0 0 24px; }
+  .muestras { list-style: none; margin-top: 0; border-top: 1px solid var(--linea); }
+  .muestras li { display: grid; grid-template-columns: 70px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--linea); font-size: 15px; }
+  .muestras li b { font-weight: 500; }
+
+  /* Cursos */
+  .cursos .contenedor { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+  .cursos h2 { font-size: clamp(32px, 3.6vw, 48px); margin: 10px 0 24px; }
+  .cursos p { color: var(--gris); margin-bottom: 18px; }
+  .curso { border-top: 1px solid var(--linea); padding: 22px 0; }
+  .curso h3 { font-size: 24px; margin-bottom: 6px; }
+  .curso h3 a { color: inherit; text-decoration: none; border-bottom: 1px solid currentColor; }
+  .curso h3 a::after { content: " →"; font-size: .8em; }
+  .curso p { margin: 0; }
+
+  /* Contacto */
+  .contacto { text-align: center; }
+  .contacto h2 { font-size: clamp(32px, 4vw, 56px); margin: 10px 0 20px; }
+  .contacto p { color: var(--gris); max-width: 560px; margin: 0 auto 36px; }
+  .contacto .enlaces { margin-top: 28px; display: flex; gap: 28px; justify-content: center; flex-wrap: wrap; }
+
+  footer { border-top: 1px solid var(--linea); padding: 32px 0; font-size: 13px; color: var(--gris); }
+  footer .contenedor { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  /* Visor de obra */
+  .visor { position: fixed; inset: 0; background: rgba(255,255,255,.98); z-index: 50; display: none; grid-template-columns: 1fr 340px; }
+  .visor.abierto { display: grid; }
+  .visor .imagen { display: flex; align-items: center; justify-content: center; padding: 48px; min-height: 0; }
+  .visor .imagen img { max-height: calc(100vh - 96px); width: auto; object-fit: contain; }
+  .visor .ficha { border-left: 1px solid var(--linea); padding: 96px 36px 36px; display: flex; flex-direction: column; gap: 14px; }
+  .visor .ficha h3 { font-size: 30px; }
+  .visor .ficha .datos { color: var(--gris); font-size: 15px; margin-bottom: 18px; }
+  .visor .cerrar, .visor .flecha { position: absolute; background: none; border: 0; font: inherit; cursor: pointer; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+  .visor .cerrar { top: 24px; right: 28px; }
+  .visor .flecha { top: 50%; transform: translateY(-50%); font-size: 28px; padding: 12px; }
+  .visor .anterior { left: 8px; }
+  .visor .siguiente { right: 348px; }
+
+  @media (max-width: 900px) {
+    nav ul { display: none; position: absolute; top: 72px; left: 0; right: 0; background: #fff; flex-direction: column; gap: 0; border-bottom: 1px solid var(--linea); }
+    nav ul.abierto { display: flex; }
+    nav ul li { width: 100%; text-align: center; padding: 14px 0; border-top: 1px solid var(--linea); }
+    .menu-movil { display: block; }
+    .portada .contenedor, .sobre .contenedor, .cursos .contenedor, .serie-intro { grid-template-columns: 1fr; gap: 36px; }
+    .portada { padding: 40px 0 64px; }
+    .portada figure { order: -1; }
+    section { padding: 64px 0; }
+    .seleccion { grid-template-columns: 1fr 1fr; }
+    .seleccion > :nth-child(3) { display: none; }
+    .grilla { grid-template-columns: 1fr 1fr; gap: 28px 16px; }
+    .visor { grid-template-columns: 1fr; grid-template-rows: 1fr auto; }
+    .visor .imagen { padding: 56px 16px 8px; }
+    .visor .imagen img { max-height: 60vh; }
+    .visor .ficha { border-left: 0; border-top: 1px solid var(--linea); padding: 20px 16px 28px; }
+    .visor .siguiente { right: 8px; }
+    .statement { padding: 24px; }
+  }
+  @media (max-width: 520px) {
+    .contenedor { padding: 0 16px; }
+    .marca { font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="contenedor">
+    <a href="#" class="marca">Fabiana Peralta Ramanzini</a>
+    <nav>
+      <button class="menu-movil" aria-expanded="false"><span data-es="Menú" data-en="Menu">Menú</span></button>
+      <ul>
+        <li><a href="#obra" data-es="Obra" data-en="Work">Obra</a></li>
+        <li><a href="#unicas" data-es="Obras únicas" data-en="Unique works">Obras únicas</a></li>
+        <li><a href="#sobre" data-es="Sobre mí" data-en="About">Sobre mí</a></li>
+        <li><a href="#cursos" data-es="Cursos" data-en="Courses">Cursos</a></li>
+        <li><a href="#contacto" data-es="Contacto" data-en="Contact">Contacto</a></li>
+        <li class="idioma"><button data-idioma="es" aria-pressed="true">ES</button>/<button data-idioma="en" aria-pressed="false">EN</button></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="portada">
+    <div class="contenedor">
+      <div>
+        <p class="etiqueta" data-es="Artista visual · Argentina, España" data-en="Visual artist · Argentina, Spain">Artista visual · Argentina, España</p>
+        <h1 data-es="Construye historias con <em>fragmentos</em>" data-en="She builds stories from <em>fragments</em>">Construye historias con <em>fragmentos</em></h1>
+        <p data-es="Artista de bordes suaves y alas inquietas. Su obra, como ella, migra. Nace del pliegue, del papel rasgado, del hilo que cose memorias. Se desplaza buscando el sol, ese calor que transforma la sombra en forma, el silencio en gesto, y en cada viaje deja una estela, como si el arte pudiera ser también una forma de volar." data-en="An artist of soft edges and restless wings. Her work, like her, migrates. It is born from the fold, from torn paper, from the thread that stitches memories. It travels in search of the sun, that warmth which turns shadow into form, silence into gesture, and on every journey it leaves a trail, as if art could also be a way of flying.">Artista de bordes suaves y alas inquietas. Su obra, como ella, migra. Nace del pliegue, del papel rasgado, del hilo que cose memorias. Se desplaza buscando el sol, ese calor que transforma la sombra en forma, el silencio en gesto, y en cada viaje deja una estela, como si el arte pudiera ser también una forma de volar.</p>
+        <a href="#obra" class="boton" data-es="Ver la obra" data-en="View the work">Ver la obra</a>
+      </div>
+      <figure><img src="img/portada.jpg" alt="Obra de Fabiana Peralta Ramanzini: mujer con el rostro cubierto por papel blanco, una paloma y la palabra art en rojo"></figure>
+    </div>
+  </div>
+
+  <section>
+    <div class="contenedor">
+      <div class="cabeza-seccion">
+        <div>
+          <p class="etiqueta" data-es="Obras seleccionadas" data-en="Selected works">Obras seleccionadas</p>
+          <h2 data-es="Una selección <em>reciente</em>" data-en="A <em>recent</em> selection">Una selección <em>reciente</em></h2>
+        </div>
+        <a href="#obra" class="boton" data-es="Ver todas las obras" data-en="View all works">Ver todas las obras</a>
+      </div>
+      <div class="seleccion" id="seleccion"></div>
+    </div>
+  </section>
+
+  <section id="obra">
+    <div class="contenedor" id="series"></div>
+  </section>
+
+  <section id="unicas">
+    <div class="contenedor" id="sala"></div>
+  </section>
+
+  <section id="sobre" class="sobre">
+    <div class="contenedor">
+      <figure class="foto-retrato"><img src="img/fabi-retrato.jpg" alt="Retrato de Fabiana Peralta Ramanzini"></figure>
+      <div>
+        <p class="etiqueta" data-es="Sobre mí" data-en="About">Sobre mí</p>
+        <h2>Fabiana Peralta <em>Ramanzini</em></h2>
+
+        <p data-es="Fabiana Peralta Ramanzini (Buenos Aires, 1966) es artista multidisciplinar y vive seis meses en Alicante, España, y seis meses en Buenos Aires, Argentina. Su obra parte del collage y se expande hacia el bordado, la escultura textil, la fotografía bordada, la pintura y el arte digital, entre otras técnicas." data-en="Fabiana Peralta Ramanzini (Buenos Aires, 1966) is a multidisciplinary artist who lives six months a year in Alicante, Spain, and six months in Buenos Aires, Argentina. Her practice is rooted in collage and extends into embroidery, textile sculpture, embroidered photography, painting and digital art, among other techniques.">Fabiana Peralta Ramanzini (Buenos Aires, 1966) es artista multidisciplinar y vive seis meses en Alicante, España, y seis meses en Buenos Aires, Argentina. Su obra parte del collage y se expande hacia el bordado, la escultura textil, la fotografía bordada, la pintura y el arte digital, entre otras técnicas.</p>
+        <p data-es="Llega al arte desde otros oficios: una trayectoria en marketing en los sectores editorial y de la salud y, desde 2008, el interiorismo, con proyectos en Argentina y Estados Unidos. De ese recorrido conserva una mirada precisa sobre la composición, el espacio y la materia." data-en="She came to art from other disciplines: a career in marketing in publishing and healthcare and, since 2008, interior design, with projects in Argentina and the United States. From that path she keeps a precise eye for composition, space and material.">Llega al arte desde otros oficios: una trayectoria en marketing en los sectores editorial y de la salud y, desde 2008, el interiorismo, con proyectos en Argentina y Estados Unidos. De ese recorrido conserva una mirada precisa sobre la composición, el espacio y la materia.</p>
+        <p data-es="Su obra se ha exhibido en París, Madrid, Buenos Aires, Punta del Este y Alicante, entre muchas otras ciudades del mundo. Con más de 20 años de trayectoria, dirige la escuela online Fabi Zini Art y es Directora de Arte de Casa Zini Gallery." data-en="Her work has been exhibited in Paris, Madrid, Buenos Aires, Punta del Este and Alicante, among many other cities around the world. With more than 20 years of experience, she leads the online school Fabi Zini Art and is Art Director of Casa Zini Gallery.">Su obra se ha exhibido en París, Madrid, Buenos Aires, Punta del Este y Alicante, entre muchas otras ciudades del mundo. Con más de 20 años de trayectoria, dirige la escuela online Fabi Zini Art y es Directora de Arte de Casa Zini Gallery.</p>
+        <p data-es="En la obra de Fabiana Peralta Ramanzini nada llega entero: cada imagen es arrancada de su lugar y devuelta al mundo con otro pulso. El papel rasgado, el pliegue y el hilo bordado no ocultan la herida, la vuelven lenguaje; cada corte es una palabra, cada capa, un verso de un poema escrito en voz baja. Entre la memoria y el deseo, entre lo clásico y lo íntimo, sus collages componen una danza silenciosa en la que lo efímero se resiste a desaparecer. Su obra, como ella, migra entre dos mundos en búsqueda de la luz, y en ese tránsito convierte la fragilidad en una forma de permanencia." data-en="In Fabiana Peralta Ramanzini’s work, nothing arrives whole: each image is torn from its place and returned to the world with a different pulse. Torn paper, the fold and embroidered thread do not hide the wound; they turn it into language. Every cut is a word, every layer a line of a poem written softly. Between memory and desire, between the classical and the intimate, her collages compose a silent dance in which the ephemeral refuses to disappear. Her work, like her, migrates between two worlds in search of light, and in that passage it turns fragility into a form of permanence.">En la obra de Fabiana Peralta Ramanzini nada llega entero: cada imagen es arrancada de su lugar y devuelta al mundo con otro pulso. El papel rasgado, el pliegue y el hilo bordado no ocultan la herida, la vuelven lenguaje; cada corte es una palabra, cada capa, un verso de un poema escrito en voz baja. Entre la memoria y el deseo, entre lo clásico y lo íntimo, sus collages componen una danza silenciosa en la que lo efímero se resiste a desaparecer. Su obra, como ella, migra entre dos mundos en búsqueda de la luz, y en ese tránsito convierte la fragilidad en una forma de permanencia.</p>
+
+      </div>
+      <figure class="foto-muestras"><img src="img/fabi-taller.jpg" alt="Fabiana Peralta Ramanzini junto a una de sus obras en una muestra"></figure>
+      <div>
+        <h3 class="titulo-muestras" data-es="Algunas de las muestras en las que participó en los <em>últimos años</em>" data-en="Some of the exhibitions she has taken part in <em>in recent years</em>">Algunas de las muestras en las que participó en los <em>últimos años</em></h3>
+        <ul class="muestras">
+          <li><b>2026</b><span data-es="Espacio Rastro, Madrid, España. Octubre." data-en="Espacio Rastro, Madrid, Spain. October.">Espacio Rastro, Madrid, España. Octubre.</span></li>
+          <li><b>2026</b><span data-es="Palacio Balcarce, Buenos Aires, Argentina. Febrero." data-en="Palacio Balcarce, Buenos Aires, Argentina. February.">Palacio Balcarce, Buenos Aires, Argentina. Febrero.</span></li>
+          <li><b>2026</b><span data-es="Galería Palermo H, Buenos Aires, Argentina. Enero." data-en="Galería Palermo H, Buenos Aires, Argentina. January.">Galería Palermo H, Buenos Aires, Argentina. Enero.</span></li>
+          <li><b>2025</b><span data-es="Casa Balcón, Mar del Plata, Buenos Aires, Argentina. Diciembre." data-en="Casa Balcón, Mar del Plata, Buenos Aires, Argentina. December.">Casa Balcón, Mar del Plata, Buenos Aires, Argentina. Diciembre.</span></li>
+          <li><b>2025</b><span data-es="Casal de Cataluña, Buenos Aires, Argentina. Abril." data-en="Casal de Cataluña, Buenos Aires, Argentina. April.">Casal de Cataluña, Buenos Aires, Argentina. Abril.</span></li>
+          <li><b>2025</b><span data-es="Palacio Balcarce, Buenos Aires, Argentina. Marzo." data-en="Palacio Balcarce, Buenos Aires, Argentina. March.">Palacio Balcarce, Buenos Aires, Argentina. Marzo.</span></li>
+          <li><b>2025</b><span data-es="Asociación Armenia, Buenos Aires, Argentina. Febrero." data-en="Asociación Armenia, Buenos Aires, Argentina. February.">Asociación Armenia, Buenos Aires, Argentina. Febrero.</span></li>
+          <li><b>2024</b><span data-es="Asociación Artistas de Alicante, Alicante, España. Septiembre." data-en="Asociación Artistas de Alicante, Alicante, Spain. September.">Asociación Artistas de Alicante, Alicante, España. Septiembre.</span></li>
+          <li><b>2024</b><span data-es="Palacio Barolo, Buenos Aires, Argentina. Agosto." data-en="Palacio Barolo, Buenos Aires, Argentina. August.">Palacio Barolo, Buenos Aires, Argentina. Agosto.</span></li>
+          <li><b>2024</b><span data-es="Patronato de la Infancia, Buenos Aires, Argentina. Marzo." data-en="Patronato de la Infancia, Buenos Aires, Argentina. March.">Patronato de la Infancia, Buenos Aires, Argentina. Marzo.</span></li>
+          <li><b>2024</b><span data-es="Punta del Este, Uruguay. Enero." data-en="Punta del Este, Uruguay. January.">Punta del Este, Uruguay. Enero.</span></li>
+          <li><b>2023</b><span data-es="«Tejiendo momentos al sol», muestra individual. Artes Reales Gallery, Buenos Aires." data-en="“Tejiendo momentos al sol” (Weaving Moments in the Sun), solo exhibition. Artes Reales Gallery, Buenos Aires.">«Tejiendo momentos al sol», muestra individual. Artes Reales Gallery, Buenos Aires.</span></li>
+          <li><b>2023</b><span data-es="«Caballeros del Louvre». Art Shopping Paris, Carrousel du Louvre, París." data-en="“Caballeros del Louvre” (Gentlemen of the Louvre). Art Shopping Paris, Carrousel du Louvre, Paris.">«Caballeros del Louvre». Art Shopping Paris, Carrousel du Louvre, París.</span></li>
+          <li><b>2023</b><span data-es="Más de doce exposiciones colectivas en París, Madrid, Uruguay y Buenos Aires." data-en="More than twelve group exhibitions in Paris, Madrid, Uruguay and Buenos Aires.">Más de doce exposiciones colectivas en París, Madrid, Uruguay y Buenos Aires.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="cursos" class="cursos">
+    <div class="contenedor">
+      <div>
+        <p class="etiqueta" data-es="Cursos online" data-en="Online courses">Cursos online</p>
+        <h2 data-es="Aprende collage con <em>Fabiana</em>" data-en="Learn collage with <em>Fabiana</em>">Aprende collage con <em>Fabiana</em></h2>
+        <p data-es="Tu primera obra de collage, en tu primera clase. Una escuela online en español para empezar desde cero y seguir creando en comunidad." data-en="Your first collage, in your very first class. An online school, taught in Spanish, to start from scratch and keep creating in community.">Tu primera obra de collage, en tu primera clase. Una escuela online en español para empezar desde cero y seguir creando en comunidad.</p>
+        <!-- No enlazar a /comunidad, que es solo para alumnas. -->
+        <a href="escuela.html" class="boton-lleno" data-es="Conoce la escuela" data-en="Discover the school">Conoce la escuela</a>
+      </div>
+      <div>
+        <div class="curso">
+          <h3><a href="escuela.html#niveles">Collage desde cero</a></h3>
+          <p data-es="El curso para dar tus primeros pasos en el collage, paso a paso y a tu ritmo." data-en="The course to take your first steps in collage, step by step and at your own pace.">El curso para dar tus primeros pasos en el collage, paso a paso y a tu ritmo.</p>
+        </div>
+        <div class="curso">
+          <h3><a href="escuela.html#pulso">Impulso Creativo</a></h3>
+          <p data-es="Próximamente. Una comunidad para todos los niveles, con 4 clases al mes: 3 en vídeo y 1 en directo los martes." data-en="Coming soon. A community for all levels, with 4 classes a month: 3 on video and 1 live on Tuesdays.">Próximamente. Una comunidad para todos los niveles, con 4 clases al mes: 3 en vídeo y 1 en directo los martes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" class="contacto">
+    <div class="contenedor">
+      <p class="etiqueta" data-es="Contacto" data-en="Contact">Contacto</p>
+      <h2 data-es="¿Te interesa una <em>obra</em>?" data-en="Interested in a <em>work</em>?">¿Te interesa una <em>obra</em>?</h2>
+      <p data-es="Para consultar precios, disponibilidad, encargos o exposiciones, escríbele por WhatsApp." data-en="For prices, availability, commissions or exhibitions, send her a message on WhatsApp.">Para consultar precios, disponibilidad, encargos o exposiciones, escríbele por WhatsApp.</p>
+      <a class="boton-lleno" id="whatsapp" target="_blank" rel="noopener" data-es="Escribir por WhatsApp" data-en="Message on WhatsApp">Escribir por WhatsApp</a>
+      <div class="enlaces">
+        <a href="https://www.instagram.com/fabizini.art" class="boton" target="_blank" rel="noopener">Instagram</a>
+        <a href="escuela.html" class="boton" data-es="Escuela" data-en="School">Escuela</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="contenedor">
+    <span>© 2026 Fabiana Peralta Ramanzini</span>
+    <span>@fabizini.art</span>
+  </div>
+</footer>
+
+<div class="visor" role="dialog" aria-modal="true" aria-label="Obra">
+  <button class="cerrar" data-es="Cerrar ✕" data-en="Close ✕">Cerrar ✕</button>
+  <button class="flecha anterior" aria-label="Anterior">‹</button>
+  <div class="imagen"><img alt=""></div>
+  <button class="flecha siguiente" aria-label="Siguiente">›</button>
+  <div class="ficha">
+    <p class="etiqueta serie-nombre"></p>
+    <h3 class="titulo"></h3>
+    <p class="datos"></p>
+    <a class="boton-lleno consultar" target="_blank" rel="noopener"></a>
+  </div>
+</div>
+
+<script>
+  // Número de WhatsApp (con prefijo de país, sin + ni espacios)
+  const WHATSAPP = "34607449537";
+
+  // Cada serie con sus obras. Cuando Fabi pase los datos, se completan titulo, tecnica, medida y precio.
+  const SERIES = [
+    {
+      id: "caballeros",
+      nombre: { es: "Caballeros del Louvre", en: "Caballeros del Louvre" },
+      texto: {
+        es: "Una serie de collages y técnicas mixtas hechos a mano que revisita el desnudo masculino de la tradición clásica desde la mirada de una mujer.\n\nEstas diez obras forman la primera edición en fotografía impresa de los originales de Caballeros del Louvre, presentados en Art Shopping Paris, en el Carrousel du Louvre, en marzo de 2023. Cada pieza está intervenida a mano con hilo bordado y, en algunas, puedes elegir con la artista qué elemento destacar o qué bordar. Impresas en papel Kodak de alta calidad. Medidas: 30 × 40 cm y 20 × 30 cm. Edición limitada: solo 3 copias de cada original. Cada obra se entrega numerada y con su certificado de autenticidad firmado. También disponibles en tela sobre bastidor, desde 20 × 30 hasta 80 × 120 cm.",
+        en: "A series of handmade collages and mixed-media works that revisits the classical male nude through a woman's gaze.\n\nThese ten works make up the first printed photographic edition of the original Caballeros del Louvre, shown at Art Shopping Paris, Carrousel du Louvre, in March 2023. Each piece is hand-embroidered and, for some of them, you can choose with the artist which element to highlight or what to embroider. Printed on high-quality Kodak paper. Sizes: 30 × 40 cm and 20 × 30 cm. Limited edition: only 3 prints of each original. Each work is delivered numbered and with a signed certificate of authenticity. Also available as canvas prints on a stretcher frame, from 20 × 30 up to 80 × 120 cm."
+      },
+      obras: Array.from({ length: 10 }, (_, i) => ({ img: `img/caballeros-${String(i + 1).padStart(2, "0")}.jpg` }))
+    },
+    {
+      id: "color",
+      nombre: { es: "Pensamientos en voz alta", en: "Thinking Out Loud" },
+      texto: {
+        es: "En esta serie, mente y emoción se abren y dejan ver lo que piensan: flores, nubes, mariposas, palabras sueltas. Son retratos sin rostro donde la emoción se dice con color, fuerte y sin pedir permiso. Pensamientos que, por fin, salen en voz alta.\n\nPuedes encargar cada obra en papel de algodón fine art, en papel fotográfico o en tela sobre bastidor, y elegir la medida: desde 20 × 30 hasta 80 × 120 cm, impresa en alta resolución. Primera edición limitada a 3 copias de cada original. Cada obra se entrega numerada y con su certificado de autenticidad.",
+        en: "In this series, mind and emotion open up to reveal what they think: flowers, clouds, butterflies, scattered words. Faceless portraits where emotion is spoken in colour, loud and unapologetic. Thoughts that are finally said out loud.\n\nYou can order each work on fine art cotton paper, photographic paper or canvas on a stretcher frame, and choose the size: from 20 × 30 up to 80 × 120 cm, printed in high resolution. First edition limited to 3 prints of each original. Each work is delivered numbered and with its certificate of authenticity."
+      },
+      titulos: [
+        { es: "Retrato de un suspiro", en: "Portrait of a Sigh" },
+        { es: "Carta a lo que fui", en: "Letter to Who I Was" },
+        { es: "Noticias del alma", en: "News from the Soul" },
+        { es: "Tormenta en calma", en: "Storm in Stillness" },
+        { es: "Lo que me inquieta", en: "What Unsettles Me" },
+        { es: "Frágil, pero en camino", en: "Fragile, but on My Way" },
+        { es: "Florecer en voz alta", en: "Blooming Out Loud" },
+        { es: "Metamorfosis", en: "Metamorphosis" },
+        { es: "Bosque interior", en: "Inner Forest" },
+        { es: "Hacia donde no se ve", en: "Towards What Cannot Be Seen" }
+      ],
+      obras: Array.from({ length: 10 }, (_, i) => ({ img: `img/color-${String(i + 1).padStart(2, "0")}.jpg` }))
+    },
+    {
+      id: "vuela",
+      nombre: { es: "Lo que vuela dentro", en: "What Flies Within" },
+      texto: {
+        es: "En esta serie, la artista recorta el mundo en grises y deja entrar el color solo donde algo la despierta. Son paisajes de lo que pasa por dentro —pensamientos, recuerdos, ganas de volar—, construidos con fragmentos de memoria.\n\nPuedes encargar cada obra en papel de algodón fine art, en papel fotográfico o en tela sobre bastidor, y elegir la medida: desde 20 × 30 hasta 80 × 120 cm, impresa en alta resolución. Primera edición limitada a 3 copias de cada original. Cada obra se entrega numerada y con su certificado de autenticidad.",
+        en: "In this series, the artist cuts the world into greys and lets colour in only where something awakens her. They are landscapes of what happens within — thoughts, memories, the urge to fly — built from fragments of memory.\n\nYou can order each work on fine art cotton paper, photographic paper or canvas on a stretcher frame, and choose the size: from 20 × 30 up to 80 × 120 cm, printed in high resolution. First edition limited to 3 prints of each original. Each work is delivered numbered and with its certificate of authenticity."
+      },
+      // Las obras sin título propio se llaman como la serie con su número
+      titulos: [
+        { es: "Lo que el silencio anida", en: "What Silence Nests" },
+        { es: "La casa de las nubes", en: "The House of Clouds" },
+        { es: "El jardín de mis silencios", en: "The Garden of My Silences" },
+        { es: "La orilla interior", en: "The Inner Shore" },
+        { es: "Umbral", en: "Threshold" },
+        { es: "La casa que me habita", en: "The House That Dwells in Me" },
+        { es: "Escondida en tus pensamientos", en: "Hidden in Your Thoughts" },
+        { es: "El principio de todo", en: "The Beginning of Everything" },
+        { es: "Aquello que sobrevive a la partida", en: "What Survives the Leaving" },
+        { es: "En búsqueda del camino", en: "In Search of the Path" }
+      ],
+      obras: Array.from({ length: 10 }, (_, i) => ({ img: `img/vuela-${String(i + 1).padStart(2, "0")}.jpg` }))
+    }
+  ];
+  SERIES.forEach(s => (s.titulos || []).forEach((t, i) => { if (t) s.obras[i].titulo = t; }));
+
+  // Sala de obras únicas: originales de una sola copia. Cada obra trae su propia serie y número.
+  const SALA = {
+    id: "unicas",
+    nombre: { es: "Sala de obras únicas", en: "Unique works" },
+    obras: [
+      {
+        img: "img/unica-04.jpg",
+        titulo: { es: "Valencia 03 / 08", en: "Valencia 03 / 08" },
+        serieTexto: { es: "Serie Valencia · 03 de 08", en: "Valencia series · 03 of 08" },
+        tecnica: { es: "Tramas bordadas a mano sobre postal original", en: "Hand-embroidered thread patterns on an original postcard" },
+        medida: { es: "16,5 × 11 cm · 30 × 35,5 cm con paspartú", en: "16.5 × 11 cm · 30 × 35.5 cm with mat" },
+        precio: "80 €"
+      },
+      {
+        img: "img/unica-01.jpg",
+        titulo: { es: "Valencia 04 / 08", en: "Valencia 04 / 08" },
+        serieTexto: { es: "Serie Valencia · 04 de 08", en: "Valencia series · 04 of 08" },
+        tecnica: { es: "Tramas bordadas a mano sobre postal original", en: "Hand-embroidered thread patterns on an original postcard" },
+        medida: { es: "16,5 × 11 cm · 30 × 35,5 cm con paspartú", en: "16.5 × 11 cm · 30 × 35.5 cm with mat" },
+        precio: "80 €"
+      },
+      {
+        img: "img/unica-03.jpg",
+        titulo: { es: "Valencia 05 / 08", en: "Valencia 05 / 08" },
+        serieTexto: { es: "Serie Valencia · 05 de 08", en: "Valencia series · 05 of 08" },
+        tecnica: { es: "Tramas bordadas a mano sobre postal original", en: "Hand-embroidered thread patterns on an original postcard" },
+        medida: { es: "16,5 × 11 cm · 30 × 35,5 cm con paspartú", en: "16.5 × 11 cm · 30 × 35.5 cm with mat" },
+        precio: "80 €"
+      },
+      {
+        img: "img/unica-02.jpg",
+        titulo: { es: "Valencia 06 / 08", en: "Valencia 06 / 08" },
+        serieTexto: { es: "Serie Valencia · 06 de 08", en: "Valencia series · 06 of 08" },
+        tecnica: { es: "Tramas bordadas a mano sobre postal original", en: "Hand-embroidered thread patterns on an original postcard" },
+        medida: { es: "16,5 × 11 cm · 30 × 35,5 cm con paspartú", en: "16.5 × 11 cm · 30 × 35.5 cm with mat" },
+        precio: "80 €"
+      },
+      {
+        img: "img/unica-05.jpg",
+        titulo: { es: "Mulieris 03 / 30", en: "Mulieris 03 / 30" },
+        serieTexto: { es: "Serie Mulieris · 03 de 30", en: "Mulieris series · 03 of 30" },
+        tecnica: { es: "Tramas bordadas a mano sobre fotografía en papel de alta calidad", en: "Hand-embroidered thread patterns on a photograph printed on high-quality paper" },
+        medida: { es: "15 × 20 cm · 40 × 34,5 cm con paspartú", en: "15 × 20 cm · 40 × 34.5 cm with mat" },
+        precio: "120 €"
+      },
+      ...[["06", "04"], ["07", "06"], ["08", "07"], ["09", "08"], ["10", "09"]].map(([img, n]) => ({
+        img: `img/unica-${img}.jpg`,
+        titulo: { es: `Mulieris ${n} / 30`, en: `Mulieris ${n} / 30` },
+        serieTexto: { es: `Serie Mulieris · ${n} de 30`, en: `Mulieris series · ${n} of 30` },
+        tecnica: { es: "Tramas bordadas a mano sobre fotografía en papel de alta calidad", en: "Hand-embroidered thread patterns on a photograph printed on high-quality paper" },
+        medida: { es: "15 × 20 cm · 40 × 34,5 cm con paspartú", en: "15 × 20 cm · 40 × 34.5 cm with mat" },
+        precio: "120 €"
+      })),
+      // Obras fuera de serie
+      {
+        img: "img/unica-11.jpg",
+        titulo: { es: "Julia", en: "Julia" },
+        serieTexto: { es: "Obra fuera de serie", en: "Stand-alone work" },
+        tecnica: { es: "Collage mixto y fotobordado", en: "Mixed-media collage and photo embroidery" },
+        medida: { es: "15 × 20 cm · 40 × 34,5 cm con paspartú", en: "15 × 20 cm · 40 × 34.5 cm with mat" },
+        precio: "120 €"
+      },
+      {
+        img: "img/unica-12.jpg",
+        titulo: { es: "Dalí", en: "Dalí" },
+        serieTexto: { es: "Obra fuera de serie", en: "Stand-alone work" },
+        tecnica: { es: "Bordado a mano sobre fotografía", en: "Hand embroidery on a photograph" },
+        medida: { es: "15 × 20 cm · 40 × 34,5 cm con paspartú", en: "15 × 20 cm · 40 × 34.5 cm with mat" },
+        precio: "120 €"
+      },
+      {
+        img: "img/unica-13.jpg",
+        titulo: { es: "En el tiempo de los otros", en: "En el tiempo de los otros" },
+        serieTexto: { es: "Obra fuera de serie", en: "Stand-alone work" },
+        tecnica: { es: "Collage analógico, bordado y tinta sobre fotografía antigua original", en: "Analogue collage, embroidery and ink on an original vintage photograph" },
+        medida: { es: "15 × 20 cm · 40 × 34,5 cm con paspartú", en: "15 × 20 cm · 40 × 34.5 cm with mat" },
+        precio: "120 €"
+      },
+      {
+        img: "img/unica-14.jpg",
+        titulo: { es: "Por la paz en el mundo", en: "Por la paz en el mundo" },
+        serieTexto: { es: "Obra fuera de serie", en: "Stand-alone work" },
+        tecnica: { es: "Collage mixto sobre fotografía bordada a mano", en: "Mixed-media collage on a hand-embroidered photograph" },
+        medida: { es: "15 × 20 cm · 40 × 34,5 cm con paspartú", en: "15 × 20 cm · 40 × 34.5 cm with mat" },
+        precio: "120 €"
+      },
+      {
+        img: "img/unica-15.jpg",
+        titulo: { es: "Silencio", en: "Silencio" },
+        serieTexto: { es: "Obra fuera de serie", en: "Stand-alone work" },
+        tecnica: { es: "Bordado sashiko sobre papel de algodón", en: "Sashiko embroidery on cotton paper" },
+        medida: { es: "20 × 18,5 cm · 40 × 38,5 cm con paspartú", en: "20 × 18.5 cm · 40 × 38.5 cm with mat" },
+        precio: "90 €"
+      },
+      {
+        img: "img/unica-16.jpg",
+        titulo: { es: "Fluir", en: "Fluir" },
+        serieTexto: { es: "Obra fuera de serie", en: "Stand-alone work" },
+        tecnica: { es: "Collage analógico con bordado a mano sobre publicidad de los años 90", en: "Analogue collage with hand embroidery on a 1990s advertisement" },
+        medida: { es: "32 × 24 cm · 50 × 43 cm con paspartú", en: "32 × 24 cm · 50 × 43 cm with mat" },
+        precio: "140 €"
+      },
+      {
+        img: "img/unica-17.jpg",
+        titulo: { es: "Silueta", en: "Silueta" },
+        serieTexto: { es: "Obra fuera de serie", en: "Stand-alone work" },
+        tecnica: { es: "Collage analógico con bordado a mano sobre publicidad de los años 90", en: "Analogue collage with hand embroidery on a 1990s advertisement" },
+        medida: { es: "32 × 24 cm · 50 × 43 cm con paspartú", en: "32 × 24 cm · 50 × 43 cm with mat" },
+        precio: "140 €"
+      }
+    ]
+  };
+
+  const SELECCION = [["vuela", 0], ["color", 3], ["caballeros", 2]];
+
+  const romanos = ["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV"];
+  let idioma = "es";
+  try { idioma = localStorage.getItem("idioma") || "es"; } catch (e) {}
+
+  const tituloDe = (serie, i) => serie.obras[i].titulo?.[idioma] || `${serie.nombre[idioma]} ${romanos[i]}`;
+  const datosDe = (serie, i) => {
+    const o = serie.obras[i];
+    return [o.tecnica?.[idioma], o.medida?.[idioma] ?? o.medida, o.anio].filter(Boolean).join(" · ");
+  };
+  // «Serie Lo que vuela dentro · 01 de 10»
+  const serieDe = (serie, i) => {
+    if (serie.obras[i].serieTexto) return serie.obras[i].serieTexto[idioma];
+    const n = String(i + 1).padStart(2, "0"), total = String(serie.obras.length).padStart(2, "0");
+    return idioma === "es" ? `Serie ${serie.nombre.es} · ${n} de ${total}` : `${serie.nombre.en} series · ${n} of ${total}`;
+  };
+  const enlaceWhatsapp = texto => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
+
+  function tarjeta(serie, i) {
+    const b = document.createElement("button");
+    b.className = "obra";
+    b.innerHTML = `<div class="marco"><img loading="lazy" src="${serie.obras[i].img}" alt=""></div>
+      <div class="pie">${tituloDe(serie, i)}<span>${serieDe(serie, i)}</span>${serie.obras[i].precio ? `<span>${idioma === "es" ? "Obra original" : "Original work"} · ${serie.obras[i].precio}</span>` : ""}</div>`;
+    b.querySelector("img").alt = tituloDe(serie, i);
+    b.addEventListener("click", () => abrirVisor(serie, i));
+    return b;
+  }
+
+  function pintar() {
+    const sel = document.getElementById("seleccion");
+    sel.innerHTML = "";
+    SELECCION.forEach(([id, i]) => sel.appendChild(tarjeta(SERIES.find(s => s.id === id), i)));
+
+    const cont = document.getElementById("series");
+    cont.innerHTML = `<div class="cabeza-seccion"><div><p class="etiqueta">${idioma === "es" ? "Obra" : "Work"}</p>
+      <h2>${idioma === "es" ? "Series" : "Series"}</h2></div>
+      <p>${idioma === "es" ? "Toca una obra para verla en grande y consultar su disponibilidad." : "Tap a work to see it larger and ask about availability."}</p></div>`;
+    SERIES.forEach(serie => {
+      const div = document.createElement("div");
+      div.className = "serie";
+      div.id = "serie-" + serie.id;
+      div.innerHTML = `<div class="serie-intro"><h3>${serie.nombre[idioma]}</h3><div class="serie-texto">${serie.texto[idioma].split("\n\n").map((t, n) => `<p>${n ? t.replace(/\. (?=[A-ZÁÉÍÓÚ])/g, ".<br>") : t}</p>`).join("")}</div></div><div class="grilla"></div>`;
+      serie.obras.forEach((_, i) => div.querySelector(".grilla").appendChild(tarjeta(serie, i)));
+      cont.appendChild(div);
+    });
+
+    const sala = document.getElementById("sala");
+    sala.innerHTML = `<div class="cabeza-seccion"><div><p class="etiqueta">${idioma === "es" ? "Originales" : "Originals"}</p>
+      <h2>${idioma === "es" ? "Sala de obras <em>únicas</em>" : "<em>Unique</em> works"}</h2></div>
+      <p>${idioma === "es" ? "Piezas originales hechas a mano, de las que existe un solo ejemplar. Cuando una obra se vende, no vuelve." : "Original handmade pieces, each one of a kind. Once a work is sold, it does not come back."}</p></div>
+      <p class="aviso-sala">${idioma === "es" ? "Por renovación de su fondo de obra, esta selección de obras únicas de la artista tiene un <em>valor simbólico</em>." : "As the artist renews her collection of works, this selection of unique pieces is offered at a <em>symbolic price</em>."}</p>
+      <div class="grilla"></div>`;
+    SALA.obras.forEach((_, i) => sala.querySelector(".grilla").appendChild(tarjeta(SALA, i)));
+
+    document.querySelectorAll("[data-es]").forEach(el => { el.innerHTML = el.dataset[idioma]; });
+    document.documentElement.lang = idioma;
+    document.querySelectorAll("[data-idioma]").forEach(b => b.setAttribute("aria-pressed", b.dataset.idioma === idioma));
+    document.getElementById("whatsapp").href = enlaceWhatsapp(idioma === "es"
+      ? "Hola Fabiana, vi tu web y quería consultarte por tu obra."
+      : "Hi Fabiana, I saw your website and would like to ask about your work.");
+  }
+
+  // Visor de obra
+  const visor = document.querySelector(".visor");
+  let actual = null;
+  function abrirVisor(serie, i) {
+    actual = { serie, i };
+    visor.querySelector(".imagen img").src = serie.obras[i].img;
+    visor.querySelector(".imagen img").alt = tituloDe(serie, i);
+    visor.querySelector(".serie-nombre").textContent = serieDe(serie, i);
+    visor.querySelector(".titulo").textContent = tituloDe(serie, i);
+    visor.querySelector(".datos").textContent = datosDe(serie, i);
+    const precio = serie.obras[i].precio;
+    const consultar = visor.querySelector(".consultar");
+    consultar.textContent = idioma === "es" ? (precio ? `${precio} · Consultar envío` : "Consultar disponibilidad") : (precio ? `${precio} · Ask about shipping` : "Enquire");
+    consultar.href = enlaceWhatsapp(idioma === "es"
+      ? `Hola Fabiana, me interesa la obra «${tituloDe(serie, i)}» de tu web.${precio ? " ¿Me cuentas cómo sería el envío?" : ""}`
+      : `Hi Fabiana, I'm interested in "${tituloDe(serie, i)}" from your website.${precio ? " Could you tell me about shipping?" : ""}`);
+    visor.classList.add("abierto");
+    document.body.style.overflow = "hidden";
+  }
+  function cerrarVisor() { visor.classList.remove("abierto"); document.body.style.overflow = ""; }
+  function mover(paso) {
+    if (!actual) return;
+    const n = actual.serie.obras.length;
+    abrirVisor(actual.serie, (actual.i + paso + n) % n);
+  }
+  visor.querySelector(".cerrar").addEventListener("click", cerrarVisor);
+  visor.querySelector(".anterior").addEventListener("click", () => mover(-1));
+  visor.querySelector(".siguiente").addEventListener("click", () => mover(1));
+  document.addEventListener("keydown", e => {
+    if (!visor.classList.contains("abierto")) return;
+    if (e.key === "Escape") cerrarVisor();
+    if (e.key === "ArrowLeft") mover(-1);
+    if (e.key === "ArrowRight") mover(1);
+  });
+
+  // Idioma y menú
+  document.querySelectorAll("[data-idioma]").forEach(b => b.addEventListener("click", () => {
+    idioma = b.dataset.idioma;
+    try { localStorage.setItem("idioma", idioma); } catch (e) {}
+    pintar();
+  }));
+  const menu = document.querySelector(".menu-movil");
+  menu.addEventListener("click", () => {
+    const ul = document.querySelector("nav ul");
+    ul.classList.toggle("abierto");
+    menu.setAttribute("aria-expanded", ul.classList.contains("abierto"));
+  });
+  document.querySelectorAll("nav ul a").forEach(a => a.addEventListener("click", () => document.querySelector("nav ul").classList.remove("abierto")));
+
+  pintar();
+</script>
+</body>
+</html>

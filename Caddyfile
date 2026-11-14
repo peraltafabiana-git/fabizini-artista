@@ -1,0 +1,16 @@
+# Web de artista de Fabiana Peralta Ramanzini, servida en Railway.
+# Railway pone el https; Caddy solo sirve los archivos y manda www a la dirección sin www.
+{
+	admin off
+	auto_https off
+}
+
+:{$PORT:8080} {
+	@www header_regexp Host ^www\.fabianapzini\.com$
+	redir @www https://fabianapzini.com{uri} permanent
+
+	root * /srv
+	encode gzip
+	header /img/* Cache-Control "public, max-age=2592000"
+	file_server
+}

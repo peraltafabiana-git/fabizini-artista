@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escuela de collage · Fabiana Peralta Ramanzini</title>
+<meta name="description" content="Escuela online de collage con Fabiana Peralta Ramanzini. Tu primera obra de collage, en tu primera clase.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Karla:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fondo: #ffffff;
+    --tinta: #1a1a1a;
+    --gris: #6b6b6b;
+    --linea: #e6e6e6;
+    --suave: #f6f6f4;
+    --ancho: 1200px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--fondo); color: var(--tinta); font: 400 17px/1.7 "Karla", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  .contenedor { max-width: var(--ancho); margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { font-family: "Fraunces", Georgia, serif; font-weight: 300; line-height: 1.15; }
+  em { font-style: italic; }
+  .etiqueta { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--gris); }
+  .boton { display: inline-block; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; border-bottom: 1px solid var(--tinta); padding-bottom: 4px; transition: opacity .2s; }
+  .boton:hover { opacity: .55; }
+  .boton-lleno { display: inline-block; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; background: var(--tinta); color: #fff; padding: 14px 26px; transition: opacity .2s; text-align: center; }
+  .boton-lleno:hover { opacity: .8; }
+  .acciones { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
+
+  /* Cabecera */
+  header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.96); backdrop-filter: blur(6px); border-bottom: 1px solid var(--linea); }
+  header .contenedor { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+  .marca { font-family: "Fraunces", serif; font-size: 20px; font-weight: 400; letter-spacing: .02em; }
+  nav ul { display: flex; gap: 32px; list-style: none; align-items: center; }
+  nav a { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+  nav a:hover, nav a[aria-current] { color: var(--gris); }
+  .idioma { display: flex; gap: 6px; font-size: 13px; letter-spacing: .1em; }
+  .idioma button { background: none; border: 0; font: inherit; color: var(--gris); cursor: pointer; padding: 2px; }
+  .idioma button[aria-pressed="true"] { color: var(--tinta); text-decoration: underline; text-underline-offset: 4px; }
+  .menu-movil { display: none; background: none; border: 0; font: inherit; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; }
+
+  /* Portada */
+  .portada { padding: 72px 0 96px; }
+  .portada .contenedor { display: grid; grid-template-columns: 6fr 5fr; gap: 64px; align-items: center; }
+  .portada h1 { font-size: clamp(40px, 5.2vw, 68px); margin: 18px 0 24px; }
+  .portada p { color: var(--gris); max-width: 480px; margin-bottom: 36px; }
+  .portada figure { background: var(--suave); padding: 32px; }
+  .portada figure img { width: 100%; max-height: 70vh; object-fit: contain; }
+
+  section { padding: 96px 0; border-top: 1px solid var(--linea); scroll-margin-top: 72px; }
+  .cabeza-seccion { margin-bottom: 48px; max-width: 640px; }
+  .cabeza-seccion h2 { font-size: clamp(32px, 3.6vw, 48px); margin: 10px 0 16px; }
+  .cabeza-seccion p { color: var(--gris); }
+
+  /* Qué incluye */
+  .incluye { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+  .incluye div { border-top: 1px solid var(--tinta); padding-top: 18px; }
+  .incluye h3 { font-size: 22px; margin-bottom: 8px; }
+  .incluye p { color: var(--gris); font-size: 15px; }
+
+  /* Niveles */
+  .niveles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .nivel { border: 1px solid var(--linea); padding: 36px 32px; display: flex; flex-direction: column; gap: 14px; }
+  .nivel.destacado { border-color: var(--tinta); }
+  .nivel h3 { font-size: 28px; }
+  .nivel .precio { font-family: "Fraunces", serif; font-size: 32px; font-weight: 300; }
+  .nivel .precio small { font-family: "Karla", sans-serif; font-size: 14px; color: var(--gris); display: block; }
+  .nivel p { color: var(--gris); font-size: 15px; flex: 1; }
+  .nivel .boton-lleno { margin-top: 8px; }
+
+  /* Impulso Creativo */
+  .pulso { background: var(--suave); border-top: 0; }
+  .pulso .contenedor { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+  .pulso h2 { font-size: clamp(32px, 3.6vw, 48px); margin: 10px 0 20px; }
+  .pulso p { color: var(--gris); }
+  .pulso p + p { margin-top: 16px; }
+  .lista { list-style: none; border-top: 1px solid var(--linea); }
+  .lista li { padding: 16px 0; border-bottom: 1px solid var(--linea); }
+  .lista b { font-weight: 500; }
+  .precio-pulso { font-family: "Fraunces", serif; font-size: 40px; font-weight: 300; margin: 28px 0 20px; }
+  .precio-pulso small { font-family: "Karla", sans-serif; font-size: 15px; color: var(--gris); margin-left: 8px; }
+
+  /* Pasos */
+  .pasos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; counter-reset: paso; }
+  .pasos div { counter-increment: paso; }
+  .pasos div::before { content: "0" counter(paso); font-family: "Fraunces", serif; font-size: 40px; font-weight: 300; display: block; margin-bottom: 8px; }
+  .pasos p { color: var(--gris); }
+
+  /* Sobre Fabi */
+  .profe .contenedor { display: grid; grid-template-columns: 4fr 7fr; gap: 72px; align-items: center; }
+  .profe img { width: 100%; filter: grayscale(1); }
+  .profe h2 { font-size: clamp(32px, 3.6vw, 48px); margin: 10px 0 20px; }
+  .profe p { color: var(--gris); margin-bottom: 28px; }
+
+  /* Garantía y preguntas */
+  .garantia { text-align: center; }
+  .garantia h2 { font-size: clamp(28px, 3vw, 40px); margin: 10px 0 14px; }
+  .garantia p { color: var(--gris); max-width: 560px; margin: 0 auto; }
+  .preguntas { max-width: 780px; }
+  details { border-bottom: 1px solid var(--linea); padding: 20px 0; }
+  details:first-of-type { border-top: 1px solid var(--linea); }
+  summary { cursor: pointer; font-family: "Fraunces", serif; font-size: 21px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--gris); }
+  details[open] summary::after { content: "–"; }
+  details p { color: var(--gris); margin-top: 12px; }
+
+  .final { text-align: center; }
+  .final h2 { font-size: clamp(32px, 4vw, 56px); margin: 10px 0 20px; }
+  .final p { color: var(--gris); max-width: 560px; margin: 0 auto 36px; }
+  .final .acciones { justify-content: center; }
+
+  footer { border-top: 1px solid var(--linea); padding: 32px 0; font-size: 13px; color: var(--gris); }
+  footer .contenedor { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  @media (max-width: 900px) {
+    nav ul { display: none; position: absolute; top: 72px; left: 0; right: 0; background: #fff; flex-direction: column; gap: 0; border-bottom: 1px solid var(--linea); }
+    nav ul.abierto { display: flex; }
+    nav ul li { width: 100%; text-align: center; padding: 14px 0; border-top: 1px solid var(--linea); }
+    .menu-movil { display: block; }
+    .portada .contenedor, .pulso .contenedor, .profe .contenedor { grid-template-columns: 1fr; gap: 36px; }
+    .portada { padding: 40px 0 64px; }
+    .portada figure { order: -1; padding: 20px; }
+    section { padding: 64px 0; }
+    .incluye { grid-template-columns: 1fr 1fr; }
+    .niveles, .pasos { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) {
+    .contenedor { padding: 0 16px; }
+    .marca { font-size: 17px; }
+    .incluye { grid-template-columns: 1fr; }
+    .nivel { padding: 28px 22px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="contenedor">
+    <a href="index.html" class="marca">Fabiana Peralta Ramanzini</a>
+    <nav>
+      <button class="menu-movil" aria-expanded="false"><span data-es="Menú" data-en="Menu">Menú</span></button>
+      <ul>
+        <li><a href="index.html#obra" data-es="Obra" data-en="Work">Obra</a></li>
+        <li><a href="index.html#sobre" data-es="Sobre mí" data-en="About">Sobre mí</a></li>
+        <li><a href="escuela.html" aria-current="page" data-es="Escuela" data-en="School">Escuela</a></li>
+        <li><a href="index.html#contacto" data-es="Contacto" data-en="Contact">Contacto</a></li>
+        <li class="idioma"><button data-idioma="es" aria-pressed="true">ES</button>/<button data-idioma="en" aria-pressed="false">EN</button></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="portada">
+    <div class="contenedor">
+      <div>
+        <p class="etiqueta" data-es="Escuela online de collage" data-en="Online collage school">Escuela online de collage</p>
+        <h1 data-es="Tu primera obra de collage, en tu <em>primera</em> clase" data-en="Your first collage, in your <em>very first</em> class">Tu primera obra de collage, en tu <em>primera</em> clase</h1>
+        <p data-es="Una escuela 100 % online y en español para crear con las manos, a tu ritmo y en comunidad. Con Fabiana Peralta Ramanzini, artista con más de 20 años enseñando arte." data-en="A fully online school, taught in Spanish, to create with your hands, at your own pace and in community. With Fabiana Peralta Ramanzini, an artist with more than 20 years of experience teaching art.">Una escuela 100 % online y en español para crear con las manos, a tu ritmo y en comunidad. Con Fabiana Peralta Ramanzini, artista con más de 20 años enseñando arte.</p>
+        <div class="acciones">
+          <a href="#niveles" class="boton-lleno" data-es="Ver los niveles" data-en="See the levels">Ver los niveles</a>
+          <a class="boton wa" data-msg-es="Hola Fabi, vi tu web y quería consultarte por la escuela de collage." data-msg-en="Hi Fabi, I saw your website and would like to ask about the collage school." target="_blank" rel="noopener" data-es="Escribe a Fabi por WhatsApp" data-en="Message Fabi on WhatsApp">Escribe a Fabi por WhatsApp</a>
+        </div>
+      </div>
+      <figure><img src="img/color-03.jpg" alt="Collage de Fabiana Peralta Ramanzini"></figure>
+    </div>
+  </div>
+
+  <section>
+    <div class="contenedor">
+      <div class="cabeza-seccion">
+        <p class="etiqueta" data-es="Qué incluye" data-en="What's included">Qué incluye</p>
+        <h2 data-es="Un tiempo <em>para ti</em>" data-en="Time <em>for yourself</em>">Un tiempo <em>para ti</em></h2>
+        <p data-es="Tiempo creativo propio, lejos de las pantallas, haciendo con las manos y acompañada por una comunidad." data-en="Creative time of your own, away from screens, making with your hands and supported by a community.">Tiempo creativo propio, lejos de las pantallas, haciendo con las manos y acompañada por una comunidad.</p>
+      </div>
+      <div class="incluye">
+        <div>
+          <h3 data-es="Clases grabadas" data-en="Recorded lessons">Clases grabadas</h3>
+          <p data-es="Las ves cuando quieras y tantas veces como necesites." data-en="Watch them whenever you like, as many times as you need.">Las ves cuando quieras y tantas veces como necesites.</p>
+        </div>
+        <div>
+          <h3 data-es="Taller en directo" data-en="Live workshop">Taller en directo</h3>
+          <p data-es="Un encuentro semanal con Fabi para resolver dudas y recibir devoluciones." data-en="A weekly session with Fabi for questions and feedback.">Un encuentro semanal con Fabi para resolver dudas y recibir devoluciones.</p>
+        </div>
+        <div>
+          <h3 data-es="Comunidad privada" data-en="Private community">Comunidad privada</h3>
+          <p data-es="Tres meses en la comunidad de alumnas, para compartir y crear acompañada." data-en="Three months in the student community, to share and create together.">Tres meses en la comunidad de alumnas, para compartir y crear acompañada.</p>
+        </div>
+        <div>
+          <h3 data-es="Tu galería online" data-en="Your online gallery">Tu galería online</h3>
+          <p data-es="Un espacio propio donde se publican tus obras terminadas." data-en="A space of your own where your finished works are published.">Un espacio propio donde se publican tus obras terminadas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="niveles">
+    <div class="contenedor">
+      <div class="cabeza-seccion">
+        <p class="etiqueta" data-es="Niveles" data-en="Levels">Niveles</p>
+        <h2 data-es="Empieza desde <em>cero</em>" data-en="Start from <em>scratch</em>">Empieza desde <em>cero</em></h2>
+        <p data-es="Cada nivel dura tres meses. Puedes pagar en tres cuotas mensuales o en un solo pago con descuento." data-en="Each level lasts three months. You can pay in three monthly instalments or in a single discounted payment.">Cada nivel dura tres meses. Puedes pagar en tres cuotas mensuales o en un solo pago con descuento.</p>
+      </div>
+      <div class="niveles">
+        <div class="nivel destacado">
+          <p class="etiqueta" data-es="Nivel 1 · Recomendado para empezar" data-en="Level 1 · Recommended to start">Nivel 1 · Recomendado para empezar</p>
+          <h3>Collage desde cero</h3>
+          <p data-es="Color, composición, capas y pliegues. Las bases para crear tus primeras obras con seguridad." data-en="Colour, composition, layers and folds. The foundations to make your first works with confidence.">Color, composición, capas y pliegues. Las bases para crear tus primeras obras con seguridad.</p>
+          <div class="precio">3 × 55 €<small data-es="al mes · 165 € en total" data-en="per month · €165 in total">al mes · 165 € en total</small></div>
+          <a class="boton-lleno wa" data-msg-es="Hola Fabi, quiero reservar mi plaza en el Nivel 1, Collage desde cero." data-msg-en="Hi Fabi, I'd like to book a place in Level 1, Collage desde cero." target="_blank" rel="noopener" data-es="Reservar mi plaza" data-en="Book my place">Reservar mi plaza</a>
+        </div>
+        <div class="nivel">
+          <p class="etiqueta" data-es="Nivel 2" data-en="Level 2">Nivel 2</p>
+          <h3 data-es="Composición y color" data-en="Composition and colour">Composición y color</h3>
+          <p data-es="Doce técnicas de collage inspiradas en artistas pioneros." data-en="Twelve collage techniques inspired by pioneering artists.">Doce técnicas de collage inspiradas en artistas pioneros.</p>
+          <div class="precio">3 × 65 €<small data-es="al mes · 195 € en total" data-en="per month · €195 in total">al mes · 195 € en total</small></div>
+          <a class="boton-lleno wa" data-msg-es="Hola Fabi, quiero reservar mi plaza en el Nivel 2, Composición y color." data-msg-en="Hi Fabi, I'd like to book a place in Level 2, Composition and colour." target="_blank" rel="noopener" data-es="Reservar mi plaza" data-en="Book my place">Reservar mi plaza</a>
+        </div>
+        <div class="nivel">
+          <p class="etiqueta" data-es="Nivel 3" data-en="Level 3">Nivel 3</p>
+          <h3 data-es="Técnicas mixtas" data-en="Mixed media">Técnicas mixtas</h3>
+          <p data-es="Texturas, pintura, arquitectura de papel, libros de artista y bookfolding." data-en="Textures, paint, paper architecture, artist's books and bookfolding.">Texturas, pintura, arquitectura de papel, libros de artista y bookfolding.</p>
+          <div class="precio">3 × 75 €<small data-es="al mes · 225 € en total" data-en="per month · €225 in total">al mes · 225 € en total</small></div>
+          <a class="boton-lleno wa" data-msg-es="Hola Fabi, quiero reservar mi plaza en el Nivel 3, Técnicas mixtas." data-msg-en="Hi Fabi, I'd like to book a place in Level 3, Mixed media." target="_blank" rel="noopener" data-es="Reservar mi plaza" data-en="Book my place">Reservar mi plaza</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pulso" class="pulso">
+    <div class="contenedor">
+      <div>
+        <p class="etiqueta" data-es="Próximamente · La comunidad" data-en="Coming soon · The community">Próximamente · La comunidad</p>
+        <h2>Pulso <em>Colectivo</em></h2>
+        <p data-es="Una comunidad para crear todos los meses, sea cual sea tu nivel. Las clases no son correlativas: cada una es completa en sí misma, para principiantes, intermedias y avanzadas." data-en="A community to create every month, whatever your level. Classes are not sequential: each one stands on its own, for beginners, intermediate and advanced students.">Una comunidad para crear todos los meses, sea cual sea tu nivel. Las clases no son correlativas: cada una es completa en sí misma, para principiantes, intermedias y avanzadas.</p>
+        <p data-es="Trabajamos técnicas mixtas, collage, fanzine, book art, bookfolding, escultura en papel y mucho más." data-en="We work with mixed media, collage, zines, book art, bookfolding, paper sculpture and much more.">Trabajamos técnicas mixtas, collage, fanzine, book art, bookfolding, escultura en papel y mucho más.</p>
+        <div class="precio-pulso">28 €<small data-es="al mes" data-en="per month">al mes</small></div>
+        <a class="boton-lleno wa" data-msg-es="Hola Fabi, quiero que me avises cuando abra Impulso Creativo." data-msg-en="Hi Fabi, please let me know when Impulso Creativo opens." target="_blank" rel="noopener" data-es="Avísame cuando abra" data-en="Let me know when it opens">Avísame cuando abra</a>
+      </div>
+      <ul class="lista">
+        <li data-es="<b>4 clases al mes</b>" data-en="<b>4 classes a month</b>"><b>4 clases al mes</b></li>
+        <li data-es="3 clases en vídeo, para verlas cuando quieras" data-en="3 video classes, to watch whenever you like">3 clases en vídeo, para verlas cuando quieras</li>
+        <li data-es="1 clase en directo los martes de 19:00 a 21:00 h (hora peninsular española)" data-en="1 live class on Tuesdays, 7–9 pm (mainland Spain time)">1 clase en directo los martes de 19:00 a 21:00 h (hora peninsular española)</li>
+        <li data-es="Para todos los niveles: puedes entrar cualquier mes" data-en="For all levels: you can join any month">Para todos los niveles: puedes entrar cualquier mes</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="contenedor">
+      <div class="cabeza-seccion">
+        <p class="etiqueta" data-es="Cómo inscribirte" data-en="How to enrol">Cómo inscribirte</p>
+        <h2 data-es="Tres pasos <em>sencillos</em>" data-en="Three <em>simple</em> steps">Tres pasos <em>sencillos</em></h2>
+      </div>
+      <div class="pasos">
+        <div><p data-es="Elige tu nivel y pulsa «Reservar mi plaza»." data-en="Choose your level and press “Book my place”.">Elige tu nivel y pulsa «Reservar mi plaza».</p></div>
+        <div><p data-es="Envía el mensaje de WhatsApp, que ya sale escrito." data-en="Send the WhatsApp message, which is already written for you.">Envía el mensaje de WhatsApp, que ya sale escrito.</p></div>
+        <div><p data-es="Fabi te confirma la plaza y te explica cómo pagar." data-en="Fabi confirms your place and explains how to pay.">Fabi te confirma la plaza y te explica cómo pagar.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="profe">
+    <div class="contenedor">
+      <figure><img src="img/fabi-retrato.jpg" alt="Retrato de Fabiana Peralta Ramanzini"></figure>
+      <div>
+        <p class="etiqueta" data-es="Tu profesora" data-en="Your teacher">Tu profesora</p>
+        <h2>Fabiana Peralta <em>Ramanzini</em></h2>
+        <p data-es="Artista visual nacida en Buenos Aires. Trabaja el collage y las técnicas mixtas desde 2003 y lleva más de 20 años enseñando arte. Su obra se ha exhibido en París, Madrid, Buenos Aires, Punta del Este y Alicante." data-en="Visual artist born in Buenos Aires. She has worked in collage and mixed media since 2003 and has been teaching art for more than 20 years. Her work has been exhibited in Paris, Madrid, Buenos Aires, Punta del Este and Alicante.">Artista visual nacida en Buenos Aires. Trabaja el collage y las técnicas mixtas desde 2003 y lleva más de 20 años enseñando arte. Su obra se ha exhibido en París, Madrid, Buenos Aires, Punta del Este y Alicante.</p>
+        <a href="index.html#obra" class="boton" data-es="Ver su obra" data-en="See her work">Ver su obra</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="garantia">
+    <div class="contenedor">
+      <p class="etiqueta" data-es="Garantía" data-en="Guarantee">Garantía</p>
+      <h2 data-es="14 días para <em>probar</em>" data-en="14 days to <em>try it</em>">14 días para <em>probar</em></h2>
+      <p data-es="Si el curso no es para ti, te devolvemos el dinero dentro de los primeros 14 días, sin preguntas." data-en="If the course isn't right for you, we refund your money within the first 14 days, no questions asked.">Si el curso no es para ti, te devolvemos el dinero dentro de los primeros 14 días, sin preguntas.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="contenedor">
+      <div class="cabeza-seccion">
+        <p class="etiqueta" data-es="Preguntas frecuentes" data-en="FAQ">Preguntas frecuentes</p>
+        <h2 data-es="Antes de <em>empezar</em>" data-en="Before you <em>start</em>">Antes de <em>empezar</em></h2>
+      </div>
+      <div class="preguntas">
+        <details>
+          <summary data-es="¿Necesito experiencia?" data-en="Do I need any experience?">¿Necesito experiencia?</summary>
+          <p data-es="No. El Nivel 1 empieza desde cero, y en la primera clase ya haces tu primera obra." data-en="No. Level 1 starts from scratch, and you make your first work in the very first class.">No. El Nivel 1 empieza desde cero, y en la primera clase ya haces tu primera obra.</p>
+        </details>
+        <details>
+          <summary data-es="¿Qué materiales necesito?" data-en="What materials do I need?">¿Qué materiales necesito?</summary>
+          <p data-es="Materiales sencillos: papel, tijera y pegamento. Antes de empezar recibes la lista completa." data-en="Simple materials: paper, scissors and glue. You'll receive the full list before you start.">Materiales sencillos: papel, tijera y pegamento. Antes de empezar recibes la lista completa.</p>
+        </details>
+        <details>
+          <summary data-es="¿Y si no puedo ir al directo?" data-en="What if I can't make the live session?">¿Y si no puedo ir al directo?</summary>
+          <p data-es="Todos los directos quedan grabados y puedes verlos cuantas veces quieras." data-en="Every live session is recorded and you can watch it as many times as you like.">Todos los directos quedan grabados y puedes verlos cuantas veces quieras.</p>
+        </details>
+        <details>
+          <summary data-es="¿Cómo se paga?" data-en="How do I pay?">¿Cómo se paga?</summary>
+          <p data-es="En cuotas, al comienzo de cada mes de curso, o en un solo pago con descuento." data-en="In instalments at the start of each course month, or in a single discounted payment.">En cuotas, al comienzo de cada mes de curso, o en un solo pago con descuento.</p>
+        </details>
+        <details>
+          <summary data-es="¿Qué pasa al terminar los tres meses?" data-en="What happens after the three months?">¿Qué pasa al terminar los tres meses?</summary>
+          <p data-es="Puedes seguir con los Niveles 2 y 3, y tu galería online sigue publicada." data-en="You can continue with Levels 2 and 3, and your online gallery stays published.">Puedes seguir con los Niveles 2 y 3, y tu galería online sigue publicada.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="contenedor">
+      <p class="etiqueta" data-es="Plazas limitadas" data-en="Limited places">Plazas limitadas</p>
+      <h2 data-es="¿Empezamos <em>juntas</em>?" data-en="Shall we <em>begin</em>?">¿Empezamos <em>juntas</em>?</h2>
+      <p data-es="Los grupos son pequeños para que cada alumna reciba atención. Escribe a Fabi y te contará cuándo empieza el próximo." data-en="Groups are small so every student gets attention. Message Fabi and she'll tell you when the next one starts.">Los grupos son pequeños para que cada alumna reciba atención. Escribe a Fabi y te contará cuándo empieza el próximo.</p>
+      <div class="acciones">
+        <a class="boton-lleno wa" data-msg-es="Hola Fabi, quiero saber cuándo empieza el próximo grupo de la escuela." data-msg-en="Hi Fabi, I'd like to know when the next school group starts." target="_blank" rel="noopener" data-es="Escribe a Fabi por WhatsApp" data-en="Message Fabi on WhatsApp">Escribe a Fabi por WhatsApp</a>
+        <a href="https://fabizini.art" class="boton" target="_blank" rel="noopener" data-es="Ver la web de la escuela" data-en="Visit the school website">Ver la web de la escuela</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="contenedor">
+    <span>© 2026 Fabiana Peralta Ramanzini</span>
+    <span>@fabizini.art</span>
+  </div>
+</footer>
+
+<script>
+  // Número de WhatsApp (con prefijo de país, sin + ni espacios)
+  const WHATSAPP = "34607449537";
+
+  let idioma = "es";
+  try { idioma = localStorage.getItem("idioma") || "es"; } catch (e) {}
+
+  function pintar() {
+    document.querySelectorAll("[data-es]").forEach(el => { el.innerHTML = el.dataset[idioma]; });
+    document.querySelectorAll(".wa").forEach(a => {
+      const msg = idioma === "es" ? a.dataset.msgEs : a.dataset.msgEn;
+      a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+    });
+    document.documentElement.lang = idioma;
+    document.querySelectorAll("[data-idioma]").forEach(b => b.setAttribute("aria-pressed", b.dataset.idioma === idioma));
+  }
+
+  document.querySelectorAll("[data-idioma]").forEach(b => b.addEventListener("click", () => {
+    idioma = b.dataset.idioma;
+    try { localStorage.setItem("idioma", idioma); } catch (e) {}
+    pintar();
+  }));
+  const menu = document.querySelector(".menu-movil");
+  menu.addEventListener("click", () => {
+    const ul = document.querySelector("nav ul");
+    ul.classList.toggle("abierto");
+    menu.setAttribute("aria-expanded", ul.classList.contains("abierto"));
+  });
+
+  pintar();
+</script>
+</body>
+</html>
