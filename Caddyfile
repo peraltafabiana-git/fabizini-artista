@@ -6,7 +6,7 @@
 }
 
 :{$PORT:8080} {
-	@www header_regexp Host ^www\.fabianapzini\.com$
+	@www host www.fabianapzini.com
 	redir @www https://fabianapzini.com{uri} permanent
 
 	root * /srv
