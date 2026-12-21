@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://fabianapzini.com/sitemap.xml
+Sitemap: https://peraltafabiana-git.github.io/fabizini-artista/sitemap.xml
