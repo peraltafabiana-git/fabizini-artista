@@ -1,4 +1,5 @@
-# Publica la carpeta sitio/ en GitHub Pages (fabianapzini.com) cada vez que cambia main.
+# Publica la carpeta sitio/ en GitHub Pages cada vez que cambia main.
+# Dirección: https://peraltafabiana-git.github.io/fabizini-artista/
 name: Publicar web
 
 on:
@@ -23,8 +24,6 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Dominio propio
-        run: echo "fabianapzini.com" > sitio/CNAME
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
